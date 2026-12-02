@@ -126,8 +126,8 @@ private:
 
     static void drawDie(float x, float y, float size, int v) {
         static const int masks[7] = {0, 0x010, 0x101, 0x111, 0x145, 0x155, 0x16D};
+        DrawRectangleRounded({x - 2, y - 2, size + 4, size + 4}, 0.2f, 8, kInk);
         DrawRectangleRounded({x, y, size, size}, 0.2f, 8, RAYWHITE);
-        DrawRectangleRoundedLines({x, y, size, size}, 0.2f, 8, 2.0f, kInk);
         for (int cell = 0; cell < 9; cell++) {
             if (!(masks[v] & (1 << cell))) continue;
             const float px = x + size * (0.25f + 0.25f * (cell % 3));
